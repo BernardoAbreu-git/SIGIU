@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Ocorrência - SIGIU</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<script>
+  function enviarOcorrencia() {
+    alert("Ocorrência registrada com sucesso!");
+  }
+
+  function logout() {
+    localStorage.removeItem('nomeUsuario');
+    window.location.href = "index.html";
+  }
+
+  window.onload = function() {
+    const nomeUsuario = localStorage.getItem('nomeUsuario') || "Anônimo";
+    document.getElementById('nome-usuario').textContent = `Olá, ${nomeUsuario}`;
+  }
+</script>
+
+<body>
+  <header>
+  <div class="logo">
+    <img src="./imgs/pngegg.png" alt="Logo SIGIU" />
+    <strong>SIGIU</strong>
+  </div>
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <span id="nome-usuario" style="color: white; font-weight: bold;"></span>
+    <button class="accessSystem2" onclick="logout()">Sair</button>
+  </div>
+</header>
+
+
+  <main>
+    <h1>Registrar Ocorrência de Incêndio</h1>
+    <p>Preencha os dados abaixo para relatar uma nova ocorrência.</p>
+
+    <form class="registro-form" onsubmit="enviarOcorrencia(); return false;">
+      <input type="text" placeholder="Endereço ou Coordenadas GPS" required />
+
+      <select required>
+        <option value="">Tipo de Incêndio</option>
+        <option value="residencial">Residencial</option>
+        <option value="florestal">Florestal</option>
+        <option value="industrial">Industrial</option>
+        <option value="veicular">Veicular</option>
+        <option value="outro">Outro</option>
+      </select>
+
+      <input type="datetime-local" required />
+
+      <input type="file" accept="image/*" />
+
+      <textarea placeholder="Descrição adicional (opcional)" rows="4"></textarea>
+
+      <button type="submit" class="accessSystem1">Enviar Ocorrência</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SIGIU - Sistema Integrado de Gestão de Incêndios Urbanos</p>
+    <p><!-- Adicione suas informações aqui --></p>
+  </footer>
+
+  <script>
+    function enviarOcorrencia() {
+      alert("Ocorrência registrada com sucesso!");
+    }
+  </script>
+</body>
+</html>
